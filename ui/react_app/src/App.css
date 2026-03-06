@@ -1,0 +1,594 @@
+/* Modern CSS for Personal Finance Analyzer */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,  #1b1d9c 0%,#667eea 50%,#764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.main {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+.file-input-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+#file-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.file-label {
+  display: block;
+  padding: 15px 20px;
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.file-label:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.analyze-btn {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.analyze-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.results {
+  margin-top: 40px;
+}
+
+.results h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 2rem;
+}
+
+.result-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.card {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-bottom: 20px;
+  color: #495057;
+  font-size: 1.5rem;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 10px;
+}
+
+.card pre {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.spending-summary, .anomalies, .prediction, .optimized-budget {
+  margin-bottom: 20px;
+}
+
+.spending-summary h4, .anomalies h4, .prediction h4, .optimized-budget h4 {
+  color: #6c757d;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.spending-summary ul, .optimized-budget ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.spending-summary li, .optimized-budget li {
+  background: #f8f9fa;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.anomalies p {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ffeaa7;
+}
+
+.prediction p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.quality-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  text-align: center;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.stat h4 {
+  margin: 0 0 5px 0;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.stat p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #495057;
+}
+
+.quality-issues ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.quality-issues li {
+  padding: 5px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.spending-total {
+  margin-top: 15px;
+  padding: 10px;
+  background: #e8f5e8;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.spending-total h4 {
+  margin: 0;
+  color: #28a745;
+  font-size: 1.2rem;
+}
+
+.chart-container {
+  margin-top: 20px;
+}
+
+.chart-container h4 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #495057;
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .result-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-section {
+    gap: 15px;
+  }
+
+  .invest-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  .invest-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .invest-advice-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Card icon helper ──────────────────────────────────────────── */
+.card-icon {
+  margin-right: 8px;
+}
+
+/* ─── Risk Analysis Card ────────────────────────────────────────── */
+.risk-card {
+  border-left: 4px solid #ffc107;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 18px;
+}
+.risk-low {
+  background: linear-gradient(135deg,#e8f5e9,#f8f9fa);
+}
+
+.risk-medium {
+  background: linear-gradient(135deg,#fff8e1,#f8f9fa);
+}
+
+.risk-high {
+  background: linear-gradient(135deg,#ffebee,#f8f9fa);
+}
+.risk-card .risk-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.risk-score-section {
+  margin-bottom: 20px;
+}
+
+.risk-gauge {
+  width: 100%;
+  height: 14px;
+  background: #e9ecef;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.risk-gauge-fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.6s ease;
+}
+
+.risk-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.risk-score-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #495057;
+}
+
+.risk-badge {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.risk-alerts h4 {
+  color: #6c757d;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.risk-alerts ul {
+  list-style: none;
+  padding: 0;
+}
+
+.risk-alert-item {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid #ffeaa7;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+}
+
+/* ─── Investment Advisor Section ────────────────────────────────── */
+.invest-section {
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 2px solid #e9ecef;
+}
+
+.invest-section h2 {
+  text-align: center;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 2rem;
+}
+
+.invest-subtitle {
+  text-align: center;
+  color: #6c757d;
+  margin-bottom: 30px;
+  font-size: 1.05rem;
+}
+
+.invest-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  align-items: end;
+}
+
+.invest-field label {
+  display: block;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.invest-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #dee2e6;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.invest-field input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.invest-btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35);
+}
+
+.invest-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45);
+}
+
+.invest-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Investment Results ── */
+.invest-results {
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.invest-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.invest-metric-card,
+.invest-plan-card {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.invest-metric-card h4,
+.invest-plan-card h4 {
+  color: #6c757d;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.metric-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 6px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #495057;
+}
+
+/* Allocation bars */
+.allocation-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.alloc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alloc-label {
+  width: 120px;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.alloc-bar-track {
+  flex: 1;
+  height: 12px;
+  background: #e9ecef;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.alloc-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.alloc-pct {
+  width: 40px;
+  text-align: right;
+  font-weight: 700;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+/* Advice row */
+.invest-advice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.invest-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.invest-info-box p {
+  margin: 0;
+}
+
+.info-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.emergency-box {
+  background: #e8f4fd;
+  border: 1px solid #b8daff;
+  color: #004085;
+}
+
+.advice-box {
+  background: #e8f5e8;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
